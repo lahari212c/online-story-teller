@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>StoryVerse – Home</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Times New Roman', serif;
+  background: #f4f6f8;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+.navbar-custom {
+  background: linear-gradient(to right, orange, yellow);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.navbar-brand, .nav-link {
+  color: black !important;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.nav-link:hover { color: #333 !important; }
+
+/* Search bar */
+/* Search bar */
+.navbar .search-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 400px; /* increased from 250px */
+}
+
+.navbar .search-form input {
+  flex: 1;
+  height: 38px;
+  border-radius: 5px 0 0 5px;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-right: none;
+  transition: 0.3s;
+}
+.navbar .search-form input:focus {
+  border-color: #ff7e5f;
+  box-shadow: 0 0 0 0.2rem rgba(255,126,95,0.25);
+}
+.navbar .search-form button {
+  height: 38px;
+  padding: 0 15px;
+  background-color: #333;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 0 5px 5px 0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.navbar .search-form button:hover { background-color: #555; border-color: #555; }
+
+/* Hero Section */
+.hero {
+  height: 70vh; 
+  display:flex; 
+  align-items:center; 
+  justify-content:center; 
+  text-align:center;
+  position:relative; 
+  background-image:url('/static/uploads/6.jpeg'); 
+  background-size:cover;
+  background-position:center; 
+  background-repeat:no-repeat;
+}
+.hero-overlay { 
+  position:absolute; 
+  top:0; left:0; width:100%; height:100%; 
+  background-color: rgba(0,0,0,0.3); 
+  display:flex; 
+  align-items:center; 
+  justify-content:center; 
+}
+.hero-content { color:white; padding:20px; }
+.hero h1 { font-size:3rem; font-weight:bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); }
+.hero p { font-size:1.3rem; max-width:600px; margin:auto; text-shadow:1px 1px 3px rgba(0,0,0,0.6); }
+
+/* About Section */
+.about { padding:50px 20px; background:#fff7e6; text-align:center; }
+.about h2 { font-weight:bold; margin-bottom:20px; }
+.about p { font-size:1.1rem; max-width:800px; margin:auto; color:#444; }
+
+/* Stories Section */
+.stories { padding:50px 20px; background:#fff; }
+.stories h2 { text-align:center; margin-bottom:40px; font-weight:bold; }
+
+/* Card Styling */
+.card { border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition:transform 0.2s; height:100%; display:flex; flex-direction:column; }
+.card:hover { transform: translateY(-5px); }
+.card img { border-top-left-radius:10px; border-top-right-radius:10px; height:200px; object-fit:cover; }
+.card-body { flex:1; display:flex; flex-direction:column; justify-content:flex-end; text-align:center; padding:15px; }
+
+/* Footer */
+footer {
+  background-color: #222;
+  color: #ccc;
+  padding: 15px 0;
+  margin-top: auto;
+  text-align: center;
+}
+footer .footer-bottom { font-size: 0.85rem; margin-top: 5px; color: #aaa; }
+.social-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: #444;
+  color: #ccc;
+  border-radius: 50%;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  margin: 0 3px;
+}
+.social-circle:hover { background: #ff8c00; color: #fff; transform: scale(1.1); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar .search-form { width: 100%; margin-top: 0.5rem; }
+  .navbar .search-form input, .navbar .search-form button { width: 100%; border-radius:5px; }
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+  <div class="container-fluid px-5">
+    <a class="navbar-brand" href="/">StoryVerse</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- Search Form -->
+      <form class="search-form mx-auto" role="search" method="GET" action="{{ url_for('search_stories') }}">
+        <input type="search" name="q" class="form-control" placeholder="Search stories..." aria-label="Search">
+        <button type="submit" class="btn btn-dark">Search</button>
+      </form>
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="storiesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Stories
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="storiesDropdown">
+            <li><a class="dropdown-item" href="/dashboard/user">All Stories</a></li>
+            {% for cat in categories %}
+              <li><a class="dropdown-item" href="{{ url_for('user_stories_by_category', category_id=cat.c_id) }}">{{ cat.c_name }}</a></li>
+            {% endfor %}
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="about">
+  <div class="hero-overlay">
+    <div class="hero-content">
+      <h1>Welcome to Story Teller</h1>
+      <p>Discover, share, and explore stories from all around the world. A place where imagination meets expression.</p>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+  <div class="container">
+    <h2>About Story Teller</h2>
+    <p>
+      Story Teller is a platform where creativity meets community. Writers, readers, and dreamers come together to share their experiences, ideas, and imagination through words. Whether you want to inspire, entertain, or simply share your journey, Story Teller is your stage to be heard.
+    </p>
+  </div>
+</section>
+
+<!-- Latest Stories -->
+<section class="stories" id="stories">
+  <div class="container">
+    <h2>Latest Stories</h2>
+    <div class="row g-4">
+      {% if stories %}
+        {% for story in stories %}
+          <div class="col-md-4 d-flex">
+            <div class="card flex-fill">
+              {% if story.s_file %}
+                <img src="{{ url_for('static', filename='uploads/' ~ story.s_file) }}" alt="{{ story.s_title }}">
+              {% else %}
+                <img src="https://picsum.photos/400/200?random={{ loop.index }}" alt="Default Image">
+              {% endif %}
+              <div class="card-body">
+                <h5 class="card-title">{{ story.s_title }}</h5>
+                <a href="{{ url_for('view_story', s_id=story.s_id) }}" class="btn btn-primary mt-2">Read More</a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-center">No stories available yet.</p>
+      {% endif %}
+    </div>
+    <div class="text-center mt-4">
+      <a href="/dashboard/user" class="btn btn-warning btn-lg">View All Stories</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container d-flex justify-content-center gap-2">
+    <a href="#" class="social-circle"><i class="bi bi-facebook"></i></a>
+    <a href="#" class="social-circle"><i class="bi bi-twitter"></i></a>
+    <a href="#" class="social-circle"><i class="bi bi-instagram"></i></a>
+    <a href="#" class="social-circle"><i class="bi bi-linkedin"></i></a>
+  </div>
+  <div class="footer-bottom">&copy; 2025 StoryVerse</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

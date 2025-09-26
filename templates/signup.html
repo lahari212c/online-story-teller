@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StoryVerse - Signup</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+body {
+    font-family: 'Times New Roman', serif;
+    background: linear-gradient(135deg, #a8edea, #fed6e3);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Navbar - unchanged */
+.navbar-custom {
+    background: linear-gradient(to right, orange, yellow);
+}
+.navbar-brand, .nav-link { 
+    color: black !important; 
+    font-size: larger; 
+}
+.navbar .search-form {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+    width: 40%;
+}
+.navbar .search-form input {
+    width: 100%;
+    margin-right: 5px;
+    height: 38px;
+}
+.navbar .search-form button {
+    height: 38px;
+    padding: 0 15px;
+    background-color: black;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+}
+
+/* ---------- Signup Card Styles ---------- */
+.signup-container {
+    background: #ffffff; /* solid white card */
+    backdrop-filter: blur(5px);
+    border-radius: 25px;
+    padding: 50px 40px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    margin: 100px auto 60px auto;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.signup-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.35);
+}
+.signup-container h2 {
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.form-control {
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    border: none;
+    outline: none;
+    background: #f9f9f9;
+    box-shadow: inset 0 4px 10px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+.form-control:focus {
+    background: #fff;
+    box-shadow: 0 0 12px rgba(0,152,121,0.4);
+}
+
+/* Gender radio buttons */
+.gender-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+.gender-group label {
+    font-weight: bold;
+    margin-right: 10px;
+}
+.form-check-input {
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+/* Signup button */
+.btn-signup {
+    background: linear-gradient(135deg, #00b894, #009879);
+    color: #fff;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 1.05rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+.btn-signup:hover { 
+    background: linear-gradient(135deg, #009879, #00b894);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* Footer - unchanged */
+footer {
+    background-color: #222;
+    color: #ccc;
+    padding: 15px 0;
+    margin-top: auto;
+    text-align: center;
+}
+footer .footer-bottom {
+    font-size: 0.85rem;
+    margin-top: 5px;
+    color: #aaa;
+}
+.social-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: #444;
+    color: #ccc;
+    border-radius: 50%;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    margin: 0 5px;
+}
+.social-circle:hover {
+    background: #ff8c00;
+    color: #fff;
+    transform: scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="/">Story Verse</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav-menu">
+      <form class="search-form mx-auto" role="search" method="GET" action="{{ url_for('search_stories') }}">
+        <input class="form-control" type="search" name="q" placeholder="Search stories..." aria-label="Search">
+        <button class="btn btn-dark" type="submit">Search</button>
+      </form>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="/">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="/dashboard/user">Stories</a></li>
+        <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Signup Form -->
+<div class="signup-container">
+  <h2>Sign Up</h2>
+  {% if message %}
+    <div class="message {{ 'success' if success else 'error' }}">{{ message }}</div>
+  {% endif %}
+  <form id="signupForm" method="POST" action="/signup">
+    <input type="text" name="username" class="form-control" placeholder="Full Name" required>
+    <input type="email" name="email" class="form-control" placeholder="Email" required>
+    <input type="text" name="phone" class="form-control" placeholder="Phone Number" required>
+
+    <div class="gender-group">
+      <label>Gender:</label>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="gender" id="genderMale" value="Male" required>
+        <label class="form-check-label" for="genderMale">Male</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="gender" id="genderFemale" value="Female" required>
+        <label class="form-check-label" for="genderFemale">Female</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="gender" id="genderOther" value="Other" required>
+        <label class="form-check-label" for="genderOther">Other</label>
+      </div>
+    </div>
+
+    <input type="password" name="password" class="form-control" placeholder="Password" required>
+    <input type="password" name="confirm_password" class="form-control" placeholder="Confirm Password" required>
+    <button type="submit" class="btn btn-signup w-100">Sign Up</button>
+  </form>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container d-flex justify-content-center gap-2">
+    <a href="#" class="social-circle"><i class="bi bi-facebook"></i></a>
+    <a href="#" class="social-circle"><i class="bi bi-twitter"></i></a>
+    <a href="#" class="social-circle"><i class="bi bi-instagram"></i></a>
+    <a href="#" class="social-circle"><i class="bi bi-linkedin"></i></a>
+  </div>
+  <div class="footer-bottom">&copy; 2025 StoryVerse</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Signup form validation (same as before)
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+    const username = document.querySelector('input[name="username"]').value.trim();
+    const email = document.querySelector('input[name="email"]').value.trim();
+    const phone = document.querySelector('input[name="phone"]').value.trim();
+    const password = document.querySelector('input[name="password"]').value.trim();
+    const confirmPassword = document.querySelector('input[name="confirm_password"]').value.trim();
+    const gender = document.querySelector('input[name="gender"]:checked');
+
+    let errors = [];
+    if (username.length < 3) errors.push("Full name must be at least 3 characters.");
+    const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+    if (!emailRegex.test(email)) errors.push("Enter a valid email address.");
+    const phoneRegex = /^[0-9]{10}$/;
+    if (!phoneRegex.test(phone)) errors.push("Enter a valid 10-digit phone number.");
+    if (!gender) errors.push("Please select a gender.");
+    if (password.length < 6) errors.push("Password must be at least 6 characters.");
+    if (password !== confirmPassword) errors.push("Passwords do not match.");
+
+    if (errors.length > 0) {
+        e.preventDefault();
+        alert(errors.join("\n"));
+    }
+});
+</script>
+</body>
+</html>

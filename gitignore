@@ -1,0 +1,29 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+env/
+*.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Uploads (user-uploaded files)
+static/uploads/
+
+# Secrets / local config
+config.py
+*.db
+
+# IDE / editor settings
+.vscode/
+.idea/
+
+# PDF / temporary files (optional, ignore if not needed)
+*.pdf

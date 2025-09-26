@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search Results – StoryVerse</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Times New Roman', serif;
+  background-color: #f4f6f8;
+}
+
+/* Navbar */
+.navbar-custom {
+  background: linear-gradient(to right, orange, yellow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.navbar-brand, .nav-link { 
+  color: black !important; 
+  font-size: larger; 
+}
+
+/* Search form */
+.search-form {
+  display: flex;
+  flex: 1;
+  max-width: 400px;
+  margin: 0 1rem;
+}
+.navbar-collapse {
+  justify-content: center; /* Centers content horizontally */
+}
+
+.search-form {
+  max-width: 500px; /* Adjust width as needed */
+  display: flex;
+  flex: 1;
+  margin: 0 10px;
+}
+
+.search-form input {
+  flex: 1;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  margin-right: 8px; 
+  padding: 5px 10px;
+}
+.search-form button {
+  border-radius: 5px;
+}
+
+/* Story cards */
+.card {
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+.card img {
+  height: 200px;
+  object-fit: cover;
+  width: 100%;
+}
+.card-body {
+  padding: 20px;
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card-title {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 8px;
+}
+.card-text {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 15px;
+}
+.btn-read {
+  background: linear-gradient(to right, #ff8c00, #ffd633);
+  border: none;
+  color: #fff;
+  font-weight: bold;
+  padding: 8px 20px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+.btn-read:hover {
+  background: linear-gradient(to right, #e67e00, #ffcc33);
+  transform: scale(1.05);
+}
+
+/* Container spacing */
+.container {
+  flex: 1;
+  padding: 80px 20px 40px 20px;
+}
+
+/* Footer */
+footer {
+  background-color: #222;
+  color: #ccc;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: auto;
+}
+footer .footer-bottom {
+  font-size: 0.85rem;
+  margin-top: 5px;
+  color: #aaa;
+}
+.social-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: #444;
+  color: #ccc;
+  border-radius: 50%;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  margin: 0 5px;
+}
+.social-circle:hover {
+  background: #ff8c00;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+  .search-form { width: 90%; margin: 5px auto; flex-direction: column; }
+  .search-form input, .search-form button { margin: 5px 0; width: 100%; }
+  .card img { height: 180px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container-fluid px-5">
+    <a class="navbar-brand" href="/dashboard">StoryVerse</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- Search Form (Title Only) -->
+      <!-- Search Form (Centered Title Only) -->
+<form class="search-form mx-auto" role="search" method="GET" action="{{ url_for('search_admin') }}" id="searchForm">
+  <input class="form-control" type="search" name="q" placeholder="Search by title..." value="{{ query }}">
+  <button class="btn btn-dark" type="submit">Search</button>
+</form>
+
+
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="/dashboard">DashBoard</a></li>
+        {% if session.get('admin_id') %}
+        <li class="nav-item"><a class="nav-link" href="/create">Add Story</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle me-1" style="font-size:1.2rem;"></i>
+            <span class="fw-bold">{{ admin.username }}</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" href="/account">Account</a></li>
+            <li><a class="dropdown-item" href="/change_password">Change Password</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="/logout">Logout</a></li>
+          </ul>
+        </li>
+        {% else %}
+        <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container">
+  <h2 class="mb-4 text-center">Search Results for "{{ query }}"</h2>
+  <div class="row g-4 justify-content-center">
+    {% if stories %}
+      {% for story in stories %}
+      <div class="col-md-4 d-flex">
+        <div class="card flex-fill">
+          {% if story.s_file %}
+            <img src="{{ url_for('static', filename='uploads/' ~ story.s_file) }}" alt="{{ story.s_title }}">
+          {% else %}
+            <img src="https://picsum.photos/400/200?random={{ loop.index }}" alt="Default Image">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ story.s_title }}</h5>
+            <p class="card-text">Author: {{ story.created_person }}</p>
+            <a href="{{ url_for('view_page', s_id=story.s_id) }}" class="btn btn-read mt-2">Read More</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-center fs-5 mt-4">No stories found matching your search.</p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container d-flex justify-content-center gap-2">
+    <a href="#" class="social-circle"><i class="bi bi-facebook"></i></a>
+    <a href="#" class="social-circle"><i class="bi bi-twitter"></i></a>
+    <a href="#" class="social-circle"><i class="bi bi-instagram"></i></a>
+    <a href="#" class="social-circle"><i class="bi bi-linkedin"></i></a>
+  </div>
+  <div class="footer-bottom">&copy; 2025 StoryVerse</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const searchForm = document.getElementById('searchForm');
+searchForm.addEventListener('submit', function(e) {
+  const q = searchForm.querySelector('input[name="q"]').value.trim();
+  if (!q) {
+    e.preventDefault();
+    alert('Please enter a title to search.');
+  }
+});
+</script>
+</body>
+</html>
